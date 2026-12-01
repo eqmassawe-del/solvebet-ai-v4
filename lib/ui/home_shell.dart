@@ -5,6 +5,7 @@ import '../core/theme.dart';
 import '../state/providers.dart';
 import 'screens/builder_screen.dart';
 import 'screens/capital_screen.dart';
+import 'screens/daily_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/performance_lab_screen.dart';
 import 'screens/scanner_screen.dart';
@@ -27,12 +28,13 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     final s = ref.watch(stringsProvider);
     final pages = [
       DashboardScreen(onNavigate: go),
+      const DailyScreen(),
       const ScannerScreen(),
       const SelectionsScreen(),
       const BuilderScreen(),
       const CapitalScreen(),
     ];
-    final titles = [s.t('dashboard'), s.t('scanner'), s.t('selections'), s.t('builder'), s.t('capital')];
+    final titles = [s.t('dashboard'), s.t('daily'), s.t('scanner'), s.t('selections'), s.t('builder'), s.t('capital')];
     return Scaffold(
       appBar: AppBar(
         title: Text(_index == 0 ? 'MATHematics BET AI' : titles[_index].toUpperCase()),
@@ -105,6 +107,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
 
   static const _icons = [
     Icons.dashboard_outlined,
+    Icons.verified_outlined,
     Icons.radar,
     Icons.fact_check_outlined,
     Icons.account_tree_outlined,

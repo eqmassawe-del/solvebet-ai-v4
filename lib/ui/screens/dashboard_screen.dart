@@ -84,7 +84,7 @@ class DashboardScreen extends ConsumerWidget {
                 SectionCard(
                   title: 'Capital & exposure',
                   icon: Icons.account_balance_outlined,
-                  trailing: TextButton(onPressed: () => onNavigate(4), child: const Text('Open')),
+                  trailing: TextButton(onPressed: () => onNavigate(5), child: const Text('Open')),
                   child: StatGrid([
                     StatTile('Bankroll', money(m.current, cur),
                         color: m.current >= m.initial ? AppColors.pass : AppColors.fail),
@@ -99,7 +99,7 @@ class DashboardScreen extends ConsumerWidget {
               SectionCard(
                 title: 'Top approved (ranked by evidence score)',
                 icon: Icons.emoji_events_outlined,
-                trailing: TextButton(onPressed: () => onNavigate(2), child: const Text('All')),
+                trailing: TextButton(onPressed: () => onNavigate(3), child: const Text('All')),
                 child: approved.isEmpty
                     ? const Text('No APPROVED selections. That is an acceptable outcome — the engine will not '
                         'approve without full evidence.', style: TextStyle(color: AppColors.muted))

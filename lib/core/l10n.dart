@@ -11,6 +11,7 @@ class S {
 
   static const _en = <String, String>{
     'dashboard': 'Command',
+    'daily': 'Daily 2-Odds',
     'scanner': "King's Scanner",
     'selections': 'My Selections',
     'builder': "King's Builder",
@@ -33,6 +34,7 @@ class S {
 
   static const _sw = <String, String>{
     'dashboard': 'Amri',
+    'daily': 'Odds 2 za Leo',
     'scanner': 'Skana ya Mfalme',
     'selections': 'Chaguzi Zangu',
     'builder': 'Mjenzi wa Mfalme',

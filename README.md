@@ -172,6 +172,22 @@ Slip screenshots only produce **drafts**. Each one opens in the editor for you t
 
 ---
 
+## Daily 2-Odds (free data)
+
+The **Daily 2-Odds** tab produces a KING'S VISA-audited slip of about 2.00 total odds without a paid API key or server.
+
+1. **Scan** downloads from [football-data.co.uk](https://www.football-data.co.uk): `fixtures.csv` (upcoming matches with bookmaker average odds) and this season's and last season's results for 12 leagues. Results include full-time and half-time scores, corners and red cards. Everything runs on the phone.
+2. For every fixture on the chosen EAT day, five selections are built: 1X2 home, draw and away, and over/under 2.5. Each one gets the team's last 10 league matches as evidence, marked `VERIFIED (API)` with the source URL.
+3. **VISA A and B** run as normal. Goal times are not in the data, so the goal order stays UNKNOWN and is never assumed.
+4. **VISA D runs automatically.** Each stress template for the market is re-priced with a Poisson goal model, a blend of the teams' venue records and the bookmaker-implied expected goals. Severity is plausibility × the drop in win chance. Plausibility comes from the data where possible: red-card rates, how often a side conceded 3+, and the chance of an early goal. Otherwise the assumption is stated in the evidence. The red-card scenario is always included.
+5. **VISA C needs you.** Line-ups, injuries, motivation and red-card exposure are not in free data, so they stay UNKNOWN until you complete the checklist. Fixture congestion is pre-filled from the league dates, which do not include cup games.
+6. **Value check (protocol).** Estimated probability = 40% goal model + 60% bookmaker fair probability, with a range. EV = p × odds − 1. With "Require positive expected value" on (the default), negative-EV picks are removed.
+7. **Slip.** Only APPROVED selections for the day, one leg per match, 1–3 legs, total odds between 2.00 and 2.60, built by KING'S BUILDER. If nothing qualifies, the app shows **NO QUALIFIED SELECTIONS**. The standard is never lowered to reach 2.00.
+
+English leagues follow the existing "include English leagues" setting.
+
+---
+
 ## 6. Build & run
 
 Prerequisites: Flutter 3.50.1 (stable), JDK 21 (Android lint in AGP 9 needs it), Android SDK (platform 36, build-tools 36).
