@@ -9,6 +9,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -65,3 +67,20 @@ jobs:
           path: |
             build/app/outputs/flutter-apk/app-debug.apk
             build/app/outputs/flutter-apk/app-release.apk
+
+      # Daily 2-Odds branch only: also publish the release APK to the
+      # 'apk-builds' branch so it can be downloaded without the artifact zip.
+      - name: Publish APK to apk-builds branch
+        if: github.event_name == 'push' && github.ref == 'refs/heads/kings-visa-daily-2odds'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/apk && cp build/app/outputs/flutter-apk/app-release.apk /tmp/apk/MathBetAI-daily-2odds.apk
+          cd /tmp/apk
+          git init -q -b apk-builds
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add MathBetAI-daily-2odds.apk
+          git commit -q -m "Release APK from ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" apk-builds
